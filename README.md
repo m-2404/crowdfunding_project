@@ -1,57 +1,142 @@
-# Sample Hardhat 3 Beta Project (`mocha` and `ethers`)
+🚀 Decentralized Crowdfunding Platform (Education-Focused)
+📌 Project Overview
 
-This project showcases a Hardhat 3 Beta project using `mocha` for tests and the `ethers` library for Ethereum interactions.
+This project is a decentralized crowdfunding platform built using Ethereum smart contracts and a React.js frontend, designed specifically around education-based fundraising.
 
-To learn more about the Hardhat 3 Beta, please visit the [Getting Started guide](https://hardhat.org/docs/getting-started#getting-started-with-hardhat-3). To share your feedback, join our [Hardhat 3 Beta](https://hardhat.org/hardhat3-beta-telegram-group) Telegram group or [open an issue](https://github.com/NomicFoundation/hardhat/issues/new) in our GitHub issue tracker.
+Traditionally, crowdfunding platforms like GoFundMe or Kickstarter rely on centralized systems and real-world fiat currencies such as dollars or euros. While effective, these platforms require users to trust a central authority to manage funds, handle refunds, and ensure fairness.
 
-## Project Overview
+Our project explores an alternative approach using blockchain technology, where trust is replaced by transparent, self-executing smart contracts. Instead of real money, the platform uses test Ether (ETH) on a local Hardhat Ethereum network, making it safe for development, experimentation, and learning.
 
-This example project includes:
+Crowdfunding is a method of raising funds where multiple people contribute small amounts of money to support a specific cause or project.
 
-- A simple Hardhat configuration file.
-- Foundry-compatible Solidity unit tests.
-- TypeScript integration tests using `mocha` and ethers.js
-- Examples demonstrating how to connect to different types of networks, including locally simulating OP mainnet.
+We chose education as the core theme because it is a meaningful and socially impactful domain, where transparency and trust are especially important. This project demonstrates how blockchain can improve accountability in such systems while remaining easy to understand for beginners.
 
-## Usage
+🧠 How the Project Works (High Level)
 
-### Running Tests
+A campaign creator submits a fundraising request with a goal and deadline.
 
-To run all the tests in the project, execute the following command:
+Donors contribute ETH to the campaign.
 
-```shell
-npx hardhat test
-```
+Funds are securely stored inside the smart contract.
 
-You can also selectively run the Solidity or `mocha` tests:
+After the deadline:
 
-```shell
-npx hardhat test solidity
-npx hardhat test mocha
-```
+If the goal is met → funds are sent to the creator.
 
-### Make a deployment to Sepolia
+If the goal is not met → donors can withdraw refunds.
 
-This project includes an example Ignition module to deploy the contract. You can deploy this module to a locally simulated chain or to Sepolia.
+All logic is enforced automatically by the smart contract.
 
-To run the deployment to a local chain:
+No central authority. No manual intervention. No real money involved.
 
-```shell
-npx hardhat ignition deploy ignition/modules/Counter.ts
-```
+🏗️ System Architecture
 
-To run the deployment to Sepolia, you need an account with funds to send the transaction. The provided Hardhat configuration includes a Configuration Variable called `SEPOLIA_PRIVATE_KEY`, which you can use to set the private key of the account you want to use.
+Blockchain: Ethereum (Hardhat Local Network)
 
-You can set the `SEPOLIA_PRIVATE_KEY` variable using the `hardhat-keystore` plugin or by setting it as an environment variable.
+Smart Contract: Written in Solidity (core logic and rules)
 
-To set the `SEPOLIA_PRIVATE_KEY` config variable using `hardhat-keystore`:
+Frontend: React.js (user interface)
 
-```shell
-npx hardhat keystore set SEPOLIA_PRIVATE_KEY
-```
+Interaction Layer: Hardhat + JSON-RPC (contract communication)
 
-After setting the variable, you can run the deployment with the Sepolia network:
+⚙️ Tech Stack
+🧩 Blockchain & Smart Contracts
 
-```shell
-npx hardhat ignition deploy --network sepolia ignition/modules/Counter.ts
+Solidity – Smart contract language
+
+Ethereum – Blockchain platform
+
+Hardhat – Local Ethereum development environment
+
+🎨 Frontend
+
+React.js – User interface
+
+JavaScript (ESM) – Application logic
+
+🛠️ Development Tools
+
+Node.js – Runtime environment
+
+npm / npx – Package and script management
+
+Hardhat Node – Local blockchain with test accounts and ETH
+
+✨ Features
+
+Decentralized Crowdfunding
+No centralized authority controls funds or campaign outcomes.
+
+Campaign Creation
+Create campaigns with a title, description, goal amount, and deadline.
+
+Education-Focused Use Case
+Designed around educational fundraising to highlight transparency and trust.
+
+Secure Donations
+Donations are locked in the smart contract until the campaign ends.
+
+Automatic Campaign Evaluation
+Smart contract decides success or failure after the deadline.
+
+Fair Fund Distribution
+
+Successful campaign → funds sent to creator.
+
+Failed campaign → contributors can withdraw refunds.
+
+Transparent Fund Tracking
+Campaign details and balances are visible and verifiable.
+
+Local Blockchain Environment
+Uses test ETH on Hardhat — no real money involved.
+
+Simple User Interface
+Easy interaction through a React-based frontend.
+
+🧾 Smart Contract Logic
+
+Key smart contract functions:
+
+createCampaign()
+Creates a new fundraising campaign with a goal and deadline.
+
+donate()
+Accepts and securely holds ETH contributions.
+
+finalizeCampaign()
+Checks whether the funding goal is reached after the deadline.
+
+withdrawRefund()
+Allows donors to withdraw funds if the campaign fails.
+
+🧪 Development Environment
+
+This project runs entirely on a local Hardhat blockchain:
+
+20 pre-funded test accounts
+
+Fake/test ETH for safe experimentation
+
+Instant transactions
+
+No external wallet required
+
+🎯 Project Goals
+
+Understand how decentralized applications (dApps) work
+
+Learn smart contract development with Solidity
+
+Explore blockchain-based alternatives to traditional crowdfunding
+
+Build a full-stack Web3 project using modern tools
+
+📎 Notes
+
+This project does not use real money
+
+ETH used is test ETH only
+
+Designed for learning, experimentation, and demonstrationition deploy --network sepolia ignition/modules/Counter.ts
 ```
